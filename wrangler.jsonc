@@ -12,7 +12,7 @@
     {
       "binding": "DB",
       "database_name": "devsphere-ai-db",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "database_id": "64f1ba82-5cac-4a64-95cb-1c609aa9fb22",
       "migrations_dir": "migrations"
     }
   ],
@@ -30,7 +30,7 @@
   },
   "vars": {
     "SITE_NAME": "DevSphere",
-    "SITE_URL": "https://devsphere-ai.YOUR_SUBDOMAIN.workers.dev",
+    "SITE_URL": "https://devsphere-ai.contact-dulgheru-dan.workers.dev",
     "OPENAI_TEXT_MODEL": "gpt-5-mini",
     "OPENAI_REVIEW_MODEL": "gpt-5-mini",
     "OPENAI_IMAGE_MODEL": "gpt-image-1-mini",
