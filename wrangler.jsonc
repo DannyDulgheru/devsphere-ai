@@ -1,0 +1,40 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "devsphere-ai",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-07-31",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/", "/post/*", "/tag/*", "/search", "/api/*", "/media/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "devsphere-ai-db",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "devsphere-ai-media"
+    }
+  ],
+  "triggers": {
+    "crons": ["0 * * * *"]
+  },
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "SITE_NAME": "DevSphere",
+    "SITE_URL": "https://devsphere-ai.YOUR_SUBDOMAIN.workers.dev",
+    "OPENAI_TEXT_MODEL": "gpt-5-mini",
+    "OPENAI_REVIEW_MODEL": "gpt-5-mini",
+    "OPENAI_IMAGE_MODEL": "gpt-image-1-mini",
+    "AUTO_PUBLISH": "true",
+    "MIN_EDITOR_SCORE": "82"
+  }
+}

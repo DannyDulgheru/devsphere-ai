@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DevSphere Admin</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <main class="admin-shell">
+    <section class="admin-card login-panel" data-login-panel>
+      <span class="mini-label">Protected admin</span>
+      <h1>Connect to the editorial system</h1>
+      <p>Enter the same secret configured as <code>ADMIN_TOKEN</code> in Cloudflare.</p>
+      <div class="field"><label for="token">Admin token</label><input id="token" type="password" autocomplete="current-password"></div>
+      <button class="button" data-login>Open dashboard</button>
+      <div class="admin-status hidden" data-login-status></div>
+    </section>
+
+    <section class="hidden" data-dashboard>
+      <div class="admin-topbar">
+        <div><span class="mini-label">Autonomous editorial</span><h1>DevSphere control room</h1></div>
+        <div class="button-row"><a class="button secondary" href="/">View site</a><button class="button secondary" data-logout>Log out</button></div>
+      </div>
+      <div class="admin-grid">
+        <div>
+          <section class="admin-card">
+            <h2>Generate an article</h2>
+            <div class="field"><label for="topic">Optional topic</label><textarea id="topic" placeholder="Example: What Cloudflare Workers changes mean for small SaaS teams"></textarea></div>
+            <button class="button" data-generate>Research, review & generate</button>
+            <div class="admin-status" data-generation-status>Ready.</div>
+          </section>
+          <section class="admin-card" style="margin-top:20px">
+            <h2>Automation settings</h2>
+            <div class="field"><label for="generation_enabled">Scheduled generation</label><select id="generation_enabled"><option value="true">Enabled</option><option value="false">Disabled</option></select></div>
+            <div class="field"><label for="auto_publish">Auto-publish approved posts</label><select id="auto_publish"><option value="true">Enabled</option><option value="false">Save as draft</option></select></div>
+            <div class="field"><label for="post_interval_hours">Post interval, hours</label><input id="post_interval_hours" type="number" min="1" max="168"></div>
+            <div class="field"><label for="daily_post_limit">Daily post limit</label><input id="daily_post_limit" type="number" min="1" max="24"></div>
+            <div class="field"><label for="editorial_focus">Editorial focus</label><textarea id="editorial_focus"></textarea></div>
+            <button class="button secondary" data-save-settings>Save settings</button>
+          </section>
+        </div>
+        <section class="admin-card">
+          <div class="admin-tabs"><button class="active" data-tab="posts">Posts</button><button data-tab="runs">Generation runs</button></div>
+          <div class="admin-list" data-posts></div>
+          <div class="admin-list hidden" data-runs></div>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
